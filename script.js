@@ -1,36 +1,51 @@
-let currentLang = "no";
-const toggleBtn = document.getElementById("lang-toggle");
+// === Språkbytte (NO/EN) ===
+const langBtn = document.getElementById("lang-toggle");
 
-toggleBtn.addEventListener("click", () => {
-  currentLang = currentLang === "no" ? "en" : "no";
-
-  // Bytt tekst for alle elementer med data-no
+function setLang(lang) {
+  document.documentElement.lang = lang;
   document.querySelectorAll("[data-no]").forEach(el => {
-    el.textContent = el.getAttribute(`data-${currentLang}`);
+    el.textContent = el.dataset[lang];
   });
+  langBtn.textContent = lang === "no" ? "EN" : "NO";
+  localStorage.setItem("lang", lang);
+  document.dispatchEvent(new CustomEvent("langchange"));
+}
 
-  document.documentElement.lang = currentLang;
+langBtn.addEventListener("click", () => {
+  setLang(document.documentElement.lang === "no" ? "en" : "no");
 });
 
+if (localStorage.getItem("lang") === "en") setLang("en");
 
-// === Prosjektfilter ===
-const filterBtns = document.querySelectorAll(".filter-btn");
-const projectCards = document.querySelectorAll(".project-card");
+// === Årstall i footer ===
+document.getElementById("year").textContent = new Date().getFullYear();
 
-filterBtns.forEach(btn => {
-  btn.addEventListener("click", () => {
-    // Fjern active fra alle knapper
-    filterBtns.forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
+// === Bilde som følger musa over prosjektlista ===
+const preview = document.querySelector(".preview");
+let px = 0, py = 0, tx = 0, ty = 0, raf = null;
 
-    const lang = btn.dataset.lang;
+function follow() {
+  px += (tx - px) * 0.18;
+  py += (ty - py) * 0.18;
+  preview.style.transform = `translate(${px + 24}px, ${py - 100}px) rotate(${(tx - px) * 0.04}deg)`;
+  raf = requestAnimationFrame(follow);
+}
 
-    projectCards.forEach(card => {
-      if(lang === "all" || card.dataset.lang.includes(lang)) {
-        card.style.display = "block";
-      } else {
-        card.style.display = "none";
-      }
-    });
+document.querySelectorAll(".project").forEach(item => {
+  item.addEventListener("mouseenter", e => {
+    preview.src = item.dataset.img;
+    tx = px = e.clientX;
+    ty = py = e.clientY;
+    preview.classList.add("on");
+    if (!raf) follow();
+  });
+  item.addEventListener("mousemove", e => {
+    tx = e.clientX;
+    ty = e.clientY;
+  });
+  item.addEventListener("mouseleave", () => {
+    preview.classList.remove("on");
+    cancelAnimationFrame(raf);
+    raf = null;
   });
 });

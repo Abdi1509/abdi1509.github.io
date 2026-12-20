@@ -3,172 +3,185 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Abdi | Portefølje</title>
+  <title>Abdi — frontend, design og snowboard</title>
+  <meta name="description" content="Abdi – frontend-utvikler og masterstudent i interaksjonsdesign ved UiO.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <nav class="navbar">
-      <h1 class="logo">Abdi<span>.</span></h1>
-      <ul class="nav-links">
-        <li><a href="#about" data-no="Om meg" data-en="About Me">Om meg</a></li>
-        <li><a href="#projects" data-no="Prosjekter" data-en="Projects">Prosjekter</a></li>
-        <li><a href="#contact" data-no="Kontakt" data-en="Contact">Kontakt</a></li>
-        <li><button id="lang-toggle" class="btn secondary">EN/NO</button></li>
-      </ul>
+
+  <header class="top">
+    <a href="#" class="mark">abdi<span>.</span></a>
+    <nav>
+      <a href="#prosjekter" data-no="prosjekter" data-en="projects">prosjekter</a>
+      <a href="#pause" data-no="pause" data-en="break">pause</a>
+      <a href="#kontakt" data-no="kontakt" data-en="contact">kontakt</a>
+      <button id="lang-toggle" class="lang" aria-label="Bytt språk / switch language">EN</button>
     </nav>
   </header>
 
-  <section id="hero">
-    <div class="hero-content">
-      <div class="hero-text">
-        <h2 id="hero-title">
-          <span class="hero-before" data-no="Hei, jeg er " data-en="Hi, I am ">Hei, jeg er </span>
-          <span class="highlight" data-no="Abdi" data-en="Abdi">Abdi</span>
-          <span class="hero-after" data-no="" data-en=""></span>
-        </h2>
-        <h3 id="hero-subtitle" data-no="Frontend-utvikler & miljøarbeider" data-en="Frontend Developer & Social Worker">
-          Frontend-utvikler & miljøarbeider
-        </h3>
-        <p id="hero-description" data-no="Jeg jobber som frontend-utvikler for Jobblo per dags dato og miljøarbeider på siden."
-           data-en="I currently work as a frontend developer for Jobblo and as a social worker on the side.">
-          Jeg jobber som frontend-utvikler for Jobblo per dags dato og miljøarbeider på siden.
+  <main>
+
+    <!-- ========== INTRO ========== -->
+    <section class="intro">
+      <p class="kicker mono" data-no="Oslo · frontend · interaksjonsdesign" data-en="Oslo · frontend · interaction design">Oslo · frontend · interaksjonsdesign</p>
+
+      <h1 class="hello">
+        <span data-no="Hei, jeg er" data-en="Hi, I'm">Hei, jeg er</span>
+        <span class="name">Abdi<svg class="scribble" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20 C 60 6, 120 26, 180 14 S 270 8, 296 18" /></svg></span>
+      </h1>
+
+      <div class="intro-grid">
+        <p class="lede"
+           data-no="Jeg liker å designe og bygge ting som er både morsomme og nyttige – helst i den rekkefølgen. Når jeg ikke sitter med kode, står jeg sannsynligvis på snowboard."
+           data-en="I like designing and building things that are both fun and useful – ideally in that order. When I'm not writing code, I'm probably out snowboarding.">
+          Jeg liker å designe og bygge ting som er både morsomme og nyttige – helst i den rekkefølgen. Når jeg ikke sitter med kode, står jeg sannsynligvis på snowboard.
         </p>
-        <div class="hero-buttons">
-          <a href="#projects" class="btn primary" data-no="Se prosjekter" data-en="View Projects">Se prosjekter</a>
-          <a href="cv.pdf" class="btn secondary" target="_blank" data-no="Last ned CV" data-en="Download CV">Last ned CV</a>
+
+        <aside class="now">
+          <h2 class="mono" data-no="Akkurat nå" data-en="Right now">Akkurat nå</h2>
+          <dl>
+            <dt data-no="jobber" data-en="working">jobber</dt>
+            <dd data-no="frontend-utvikler hos Jobblo" data-en="frontend developer at Jobblo">frontend-utvikler hos Jobblo</dd>
+
+            <dt data-no="studerer" data-en="studying">studerer</dt>
+            <dd data-no="master i IT: Design, bruk og interaksjon, UiO" data-en="MSc in IT: Design, Use and Interaction, UiO">master i IT: Design, bruk og interaksjon, UiO</dd>
+
+            <dt data-no="ved siden av" data-en="on the side">ved siden av</dt>
+            <dd data-no="miljøarbeider" data-en="social worker">miljøarbeider</dd>
+
+            <dt data-no="helst" data-en="ideally">helst</dt>
+            <dd data-no="i bakken 🏂" data-en="on the slopes 🏂">i bakken 🏂</dd>
+
+            <dt data-no="drikker" data-en="drinking">drikker</dt>
+            <dd data-no="te, ikke kaffe" data-en="tea, not coffee">te, ikke kaffe</dd>
+          </dl>
+        </aside>
+      </div>
+
+      <div class="intro-links">
+        <a href="#prosjekter" class="link-arrow" data-no="Se hva jeg har laget ↓" data-en="See what I've made ↓">Se hva jeg har laget ↓</a>
+        <a href="cv.pdf" target="_blank" class="link-plain" data-no="CV (pdf)" data-en="CV (pdf)">CV (pdf)</a>
+      </div>
+    </section>
+
+    <!-- ========== PROSJEKTER ========== -->
+    <section id="prosjekter" class="projects">
+      <div class="section-head">
+        <h2 data-no="Ting jeg har laget" data-en="Things I've made">Ting jeg har laget</h2>
+        <p class="mono muted" data-no="6 prosjekter · skole, jobb og sommerjobb" data-en="6 projects · school, work and summer internship">6 prosjekter · skole, jobb og sommerjobb</p>
+      </div>
+
+      <ol class="project-list">
+        <li class="project" data-img="images/NorskPensjon.png">
+          <a href="norskPensjon.html">
+            <span class="num mono">01</span>
+            <span class="title">Norsk Pensjon</span>
+            <span class="desc" data-no="Pensjonsspillet – spill deg gjennom livet fra 20 år til pensjon. Sommerjobb hos Kantega." data-en="The pension game – play your way through life from 20 to retirement. Summer internship at Kantega.">Pensjonsspillet – spill deg gjennom livet fra 20 år til pensjon. Sommerjobb hos Kantega.</span>
+            <span class="tags mono">React · TypeScript</span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+          <img class="thumb" src="images/NorskPensjon.png" alt="">
+        </li>
+
+        <li class="project" data-img="images/Metmate.png">
+          <a href="prosjekt/MetMate/MetMate.html">
+            <span class="num mono">02</span>
+            <span class="title">MetMate <span class="note hand" data-no="vant pris!" data-en="won a prize!">vant pris!</span></span>
+            <span class="desc" data-no="Værapp for barn, laget for å gjøre været litt mer spennende." data-en="A weather app for kids, made to make the weather a bit more exciting.">Værapp for barn, laget for å gjøre været litt mer spennende.</span>
+            <span class="tags mono">Kotlin · Jetpack Compose</span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+          <img class="thumb" src="images/Metmate.png" alt="">
+        </li>
+
+        <li class="project soon" data-img="images/K1Logginn.png">
+          <div class="row">
+            <span class="num mono">03</span>
+            <span class="title" data-no="Tilbakemeldinger, Oslo kommune" data-en="Feedback tool, City of Oslo">Tilbakemeldinger, Oslo kommune</span>
+            <span class="desc" data-no="Tilbakemeldingssystem for en barne- og ungdomsklubb." data-en="Feedback system for a youth club.">Tilbakemeldingssystem for en barne- og ungdomsklubb.</span>
+            <span class="tags mono" data-no="skriver snart" data-en="write-up soon">skriver snart</span>
+            <span class="go" aria-hidden="true"></span>
+          </div>
+          <img class="thumb" src="images/K1Logginn.png" alt="">
+        </li>
+
+        <li class="project soon" data-img="images/DinLege.png">
+          <div class="row">
+            <span class="num mono">04</span>
+            <span class="title">Din Lege</span>
+            <span class="desc" data-no="Bestill time hos fastlegen uten å ringe." data-en="Book an appointment with your GP without calling.">Bestill time hos fastlegen uten å ringe.</span>
+            <span class="tags mono" data-no="skriver snart" data-en="write-up soon">skriver snart</span>
+            <span class="go" aria-hidden="true"></span>
+          </div>
+          <img class="thumb" src="images/DinLege.png" alt="">
+        </li>
+
+        <li class="project soon" data-img="images/ENDELIG.jpg">
+          <div class="row">
+            <span class="num mono">05</span>
+            <span class="title">Tampen brenner</span>
+            <span class="desc" data-no="Tren opp hunden din til å finne fram til ulike lukter." data-en="Train your dog to track down different scents.">Tren opp hunden din til å finne fram til ulike lukter.</span>
+            <span class="tags mono" data-no="skriver snart" data-en="write-up soon">skriver snart</span>
+            <span class="go" aria-hidden="true"></span>
+          </div>
+          <img class="thumb" src="images/ENDELIG.jpg" alt="">
+        </li>
+
+        <li class="project soon" data-img="images/VitaLogo.png">
+          <div class="row">
+            <span class="num mono">06</span>
+            <span class="title" data-no="ERP-analyse, Vita" data-en="ERP analysis, Vita">ERP-analyse, Vita</span>
+            <span class="desc" data-no="Analyse av et ERP-system." data-en="Analysis of an ERP system.">Analyse av et ERP-system.</span>
+            <span class="tags mono" data-no="skriver snart" data-en="write-up soon">skriver snart</span>
+            <span class="go" aria-hidden="true"></span>
+          </div>
+          <img class="thumb" src="images/VitaLogo.png" alt="">
+        </li>
+      </ol>
+
+      <img class="preview" alt="" aria-hidden="true">
+    </section>
+
+    <!-- ========== PAUSE / SNAKE ========== -->
+    <section id="pause" class="pause">
+      <div class="pause-text">
+        <h2 data-no="Trenger du en pause?" data-en="Need a break?">Trenger du en pause?</h2>
+        <p data-no="Jeg bygde snake her en kveld i stedet for å skrive om prosjektene mine. Piltaster eller sveip på mobil." data-en="I built snake here one evening instead of writing up my projects. Arrow keys, or swipe on mobile.">Jeg bygde snake her en kveld i stedet for å skrive om prosjektene mine. Piltaster eller sveip på mobil.</p>
+        <p class="hand note-big" data-no="slå rekorden din da →" data-en="beat your record →">slå rekorden din da →</p>
+      </div>
+
+      <div class="game">
+        <canvas id="gameCanvas" width="300" height="300" aria-label="Snake"></canvas>
+        <div class="game-bar mono">
+          <span id="scoreDisplay">0</span>
+          <button id="startBtn" class="start">start</button>
+          <span id="bestDisplay">best 0</span>
         </div>
       </div>
+    </section>
 
-      <div class="hero-game">
-        <canvas id="gameCanvas" width="300" height="300"></canvas>
-        <button id="startBtn" class="btn primary" data-no="Start spillet" data-en="Start Game">Start spillet</button>
-        <p id="scoreDisplay" data-no="Score: 0" data-en="Score: 0">Score: 0</p>
-      </div>
-    </div>
-  </section>
+    <!-- ========== KONTAKT ========== -->
+    <section id="kontakt" class="contact">
+      <p class="mono muted" data-no="Si hei" data-en="Say hi">Si hei</p>
+      <a class="email" href="mailto:&#97;&#98;&#100;&#105;&#114;&#97;&#104;&#109;&#97;&#110;&#46;&#109;&#111;&#104;&#97;&#64;&#111;&#117;&#116;&#108;&#111;&#111;&#107;&#46;&#99;&#111;&#109;">&#97;&#98;&#100;&#105;&#114;&#97;&#104;&#109;&#97;&#110;&#46;&#109;&#111;&#104;&#97;<wbr>&#64;&#111;&#117;&#116;&#108;&#111;&#111;&#107;&#46;&#99;&#111;&#109;</a>
+      <ul class="socials mono">
+        <li><a href="https://www.linkedin.com/in/abdirahman-m-muhumed-75232a247/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href="https://github.com/Abdi1509" target="_blank" rel="noopener">GitHub ↗</a></li>
+        <li><a href="https://www.instagram.com/abdi__mo" target="_blank" rel="noopener">Instagram ↗</a></li>
+      </ul>
+    </section>
 
-  <!-- Om meg -->
-  <section id="about">
-    <h2 data-no="👋 Om meg" data-en="👋 About Me">👋 Om meg</h2>
-    <p data-no="Jeg er en masterstudent innenfor IT: Design, Bruk og Ineraksjon ved Universitetet i Oslo! Jeg liker å designe og utvikle morsomme og nyttige løsninger. Ikke minst elsker jeg å stå på snowboard!"
-       data-en="I am a master's student in IT: Design, Use and Interaction at the University of Oslo! I enjoy designing and developing fun and useful solutions. Last but not least, I love snowboarding!">
-       Jeg er en masterstudent innenfor IT: Design, Bruk og Ineraksjon ved Universitetet i Oslo! Jeg liker å designe og utvikle morsomme og nyttige løsninger. Ikke minst elsker jeg å stå på snowboard!
-    </p>
-  </section>
+  </main>
 
-<!-- Prosjekter -->
-<section id="projects">
-  <h2 data-no=" Prosjekter" data-en=" Projects"> Prosjekter</h2>
-
-  <!-- Språkfilter -->
-  <div class="language-filter">
-    <button class="filter-btn active" data-lang="all">Alle</button>
-    <button class="filter-btn" data-lang="html">HTML</button>
-    <button class="filter-btn" data-lang="python">Python</button>
-    <button class="filter-btn" data-lang="kotlin">Kotlin</button>
-    <button class="filter-btn" data-lang="java">Java</button>
-    <button class="filter-btn" data-lang="database">Database</button>
-    <button class="filter-btn" data-lang="react">React</button>
-  </div>
-
-  <div class="project-grid">
-    <div class="project-card" data-lang="html react">
-      <img src="images/NorskPensjon.png" alt="Prosjektbilde" class="card-image">
-
-      <div class="card-content">
-        <h3 data-no="Norsk Pensjon" data-en="Norsk Pensjon">Norsk Pensjon</h3>
-        <p data-no="Pensjonspillet! Ta en titt på hvordan din pensjonsliv kommer til å se ut som."
-          data-en="A modern portfolio website with responsive design and animations.">
-          Pensjonspillet! Ta en titt på hvordan din pensjonsliv kommer til å se ut som.
-        </p>
-        <a href="norskPensjon.html" class="btn small" data-no="Se mer" data-en="See More">Se mer</a>
-      </div>
-    </div>
-
-        <div class="project-card" data-lang="html react">
-      <img src="images/Metmate.png" alt="Metmate" class="card-image">
-
-      <div class="card-content">
-        <h3 data-no="Metmate" data-en="Metmate">Metmate</h3>
-        <p data-no="Et moderne porteføljenettsted med responsivt design og animasjoner."
-          data-en="A modern portfolio website with responsive design and animations.">
-          Prisvinnende værapp for barn.
-        </p>
-        <a href="prosjekt/MetMate/MetMate.html" class="btn small" data-no="Se mer" data-en="See More">Se mer</a>
-      </div>
-    </div>
-
-    <div class="project-card" data-lang="javascript react">
-       <img src="images/K1Logginn.png" alt="Metmate" class="card-image">
-      <h3 data-no="JavaScript-app" data-en="JavaScript App">Tilbakemeldingskjema for Oslo kommune</h3>
-      <p data-no="Interaktiv todo-app som lagrer data lokalt i nettleseren."
-         data-en="Interactive todo app that stores data locally in the browser.">
-         Tilbakemelding system for barn og ungdomsklubb
-      </p>
-      <a href="#" class="btn small" data-no="Se mer" data-en="See More">Se mer</a>
-    </div>
-
-    
-    <div class="project-card" data-lang="javascript react">
-       <img src="images/DinLege.png" alt="Metmate" class="card-image">
-      <h3 data-no="JavaScript-app" data-en="JavaScript App">Din Lege</h3>
-      <p data-no="Interaktiv todo-app som lagrer data lokalt i nettleseren."
-         data-en="Interactive todo app that stores data locally in the browser.">
-         Book time hos din lege!
-      </p>
-      <a href="#" class="btn small" data-no="Se mer" data-en="See More">Se mer</a>
-    </div>
-
-    <div class="project-card" data-lang="javascript react">
-       <img src="images/ENDELIG.jpg" alt="Metmate" class="card-image">
-      <h3 data-no="JavaScript-app" data-en="JavaScript App">Tampen brenner</h3>
-      <p data-no="Interaktiv todo-app som lagrer data lokalt i nettleseren."
-         data-en="Interactive todo app that stores data locally in the browser.">
-         Tren opp hunden din til å kunne navigere seg til ulike lukt.
-      </p>
-      <a href="#" class="btn small" data-no="Se mer" data-en="See More">Se mer</a>
-    </div>
-
-    <div class="project-card" data-lang="javascript react">
-       <img src="images/VitaLogo.png" alt="Metmate" class="card-image">
-      <h3 data-no="JavaScript-app" data-en="JavaScript App">ERP System</h3>
-      <p data-no="Interaktiv todo-app som lagrer data lokalt i nettleseren."
-         data-en="Interactive todo app that stores data locally in the browser.">
-         Analyse av ERP - systemet.
-      </p>
-      <a href="#" class="btn small" data-no="Se mer" data-en="See More">Se mer</a>
-    </div>
-  </div>
-</section>
-
-
-  <!-- Kontakt -->
-  <section id="contact">
-    <h2 data-no="📩 Kontakt meg" data-en="📩 Contact Me">📩 Kontakt meg</h2>
-    <p data-no="Send meg gjerne en melding på abdi@example.com eller via sosiale medier."
-       data-en="Feel free to send me a message at abdirahman.moha@outlook.com or via social media.">
-      Send meg gjerne en mail på <a href="mailto:&#97;&#98;&#100;&#105;&#114;&#97;&#104;&#109;&#97;&#110;&#46;&#109;&#111;&#104;&#97;&#64;&#111;&#117;&#116;&#108;&#111;&#111;&#107;&#46;&#99;&#111;&#109;">
-      &#97;&#98;&#100;&#105;&#114;&#97;&#104;&#109;&#97;&#110;&#46;&#109;&#111;&#104;&#97;&#64;&#111;&#117;&#116;&#108;&#111;&#111;&#107;&#46;&#99;&#111;&#109;</a> eller via sosiale medier. 
-    </p>
-  </section>
-  <div class="social-buttons">
-  <a href="https://www.linkedin.com/in/abdirahman-m-muhumed-75232a247/" target="_blank" class="social-btn linkedin">
-    <img src="images/linkedinLogo.png" alt="LinkedIn">
-  </a>
-  <a href="https://github.com/Abdi1509" target="_blank" class="social-btn github">
-    <img src="images/githubLogo.png" alt="GitHub">
-  </a>
-  <a href="https://www.instagram.com/abdi__mo" target="_blank" class="social-btn instagram">
-    <img src="images/instagramLogo.jpg" alt="Instagram">
-  </a>
-  </div>
-
-  <footer>
-    <p data-no="© 2025 Abdi. Bygget med ❤️ og te ☕" data-en="© 2025 Abdi. Built with ❤️ and tea ☕">© 2025 Abdi. Bygget med ❤️ og te ☕</p>
+  <footer class="mono">
+    <span>© <span id="year">2025</span> Abdi</span>
+    <span data-no="laget i Oslo, med te ☕" data-en="made in Oslo, with tea ☕">laget i Oslo, med te ☕</span>
   </footer>
 
-  <script src="snake.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="snake.js" defer></script>
 </body>
 </html>
