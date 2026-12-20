@@ -1,178 +1,170 @@
-// === Snake-spill ===
-const canvas = document.getElementById("gameCanvas");
-const ctx = canvas.getContext("2d");
-const startBtn = document.getElementById("startBtn");
-const scoreDisplay = document.getElementById("scoreDisplay");
+// === Snake ===
+(() => {
+  const canvas = document.getElementById("gameCanvas");
+  const ctx = canvas.getContext("2d");
+  const startBtn = document.getElementById("startBtn");
+  const scoreEl = document.getElementById("scoreDisplay");
+  const bestEl = document.getElementById("bestDisplay");
 
-let snake = [];
-let direction = { x: 20, y: 0 };
-let food = {};
-let gameInterval;
-let score = 0;
-let playing = false;
+  const SIZE = 15;                       // ruter per side
+  const CELL = canvas.width / SIZE;      // 20px
+  const COLORS = { bg: "#24211c", grid: "#2c2822", snake: "#f3eee4", head: "#ff5b1f", food: "#ff5b1f" };
 
-// Størrelse på slange/mat
-const blockSize = 20;
+  let snake, dir, nextDir, food, score, timer, playing = false;
+  let best = Number(localStorage.getItem("snakeBest") || 0);
+  let particles = [];
 
-// Farger
-const snakeBodyColor = "#facc15";
-const snakeHeadColor = "#d97706";
-const foodColor = "#f472b6";
+  const t = (no, en) => (document.documentElement.lang === "en" ? en : no);
 
-// === Funksjoner ===
-function resetGame() {
-  snake = [{ x: Math.floor(canvas.width / 2 / blockSize) * blockSize, 
-             y: Math.floor(canvas.height / 2 / blockSize) * blockSize }];
-  direction = { x: blockSize, y: 0 };
-  food = randomFood();
-  score = 0;
-  updateScore();
-  clearInterval(gameInterval);
-  draw();
-}
-
-function randomFood() {
-  const cols = canvas.width / blockSize;
-  const rows = canvas.height / blockSize;
-  let x, y;
-  do {
-    x = Math.floor(Math.random() * cols) * blockSize;
-    y = Math.floor(Math.random() * rows) * blockSize;
-  } while (snake.some(segment => segment.x === x && segment.y === y));
-  return { x, y };
-}
-
-function draw() {
-  // Bakgrunn
-  ctx.fillStyle = "#fff8dc";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  // Mat
-  ctx.fillStyle = foodColor;
-  ctx.fillRect(food.x, food.y, blockSize, blockSize);
-
-  // Slange
-  snake.forEach((segment, index) => {
-    ctx.fillStyle = index === 0 ? snakeHeadColor : snakeBodyColor;
-    ctx.fillRect(segment.x, segment.y, blockSize, blockSize);
-  });
-}
-
-function updateScore() {
-  scoreDisplay.textContent = `Score: ${score}`;
-}
-
-function update() {
-  if (!playing) return;
-
-  const head = { x: snake[0].x + direction.x, y: snake[0].y + direction.y };
-
-  // Kollisjon med vegg eller egen kropp
-  if (
-    head.x < 0 || head.x >= canvas.width ||
-    head.y < 0 || head.y >= canvas.height ||
-    snake.some(segment => segment.x === head.x && segment.y === head.y)
-  ) {
-    stopGame();
-    return;
+  function labels() {
+    startBtn.textContent = playing ? t("stopp", "stop") : t("start", "start");
+    bestEl.textContent = `${t("rekord", "best")} ${best}`;
   }
 
-  snake.unshift(head);
-
-  // Spis mat
-  // Spis mat
-    if (head.x === food.x && head.y === food.y) {
-    score++;
-    updateScore();
-    spawnConfetti(food.x, food.y); // <-- konfetti her
+  function reset() {
+    const mid = Math.floor(SIZE / 2);
+    snake = [{ x: mid, y: mid }, { x: mid - 1, y: mid }, { x: mid - 2, y: mid }];
+    dir = nextDir = { x: 1, y: 0 };
+    score = 0;
+    scoreEl.textContent = score;
     food = randomFood();
+  }
+
+  function randomFood() {
+    let p;
+    do {
+      p = { x: Math.floor(Math.random() * SIZE), y: Math.floor(Math.random() * SIZE) };
+    } while (snake.some(s => s.x === p.x && s.y === p.y));
+    return p;
+  }
+
+  function draw(message) {
+    ctx.fillStyle = COLORS.bg;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // prikkete rutenett
+    ctx.fillStyle = COLORS.grid;
+    for (let x = 0; x < SIZE; x++)
+      for (let y = 0; y < SIZE; y++)
+        ctx.fillRect(x * CELL + CELL / 2 - 1, y * CELL + CELL / 2 - 1, 2, 2);
+
+    // mat
+    ctx.fillStyle = COLORS.food;
+    ctx.beginPath();
+    ctx.arc(food.x * CELL + CELL / 2, food.y * CELL + CELL / 2, CELL / 2 - 3, 0, Math.PI * 2);
+    ctx.fill();
+
+    // slange
+    snake.forEach((s, i) => {
+      ctx.fillStyle = i === 0 ? COLORS.head : COLORS.snake;
+      ctx.globalAlpha = i === 0 ? 1 : Math.max(0.35, 1 - i * 0.03);
+      ctx.fillRect(s.x * CELL + 1, s.y * CELL + 1, CELL - 2, CELL - 2);
+    });
+    ctx.globalAlpha = 1;
+
+    // små gnister når den spiser
+    particles = particles.filter(p => p.life > 0);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.life -= 1;
+      ctx.globalAlpha = p.life / 12;
+      ctx.fillStyle = COLORS.head;
+      ctx.fillRect(p.x, p.y, 3, 3);
+    });
+    ctx.globalAlpha = 1;
+
+    if (message) {
+      ctx.fillStyle = "rgba(23,21,18,0.75)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = COLORS.snake;
+      ctx.font = "600 16px 'JetBrains Mono', monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(message, canvas.width / 2, canvas.height / 2 + 5);
+    }
+  }
+
+  function step() {
+    dir = nextDir;
+    const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+
+    const hitWall = head.x < 0 || head.y < 0 || head.x >= SIZE || head.y >= SIZE;
+    const hitSelf = snake.some(s => s.x === head.x && s.y === head.y);
+    if (hitWall || hitSelf) return gameOver();
+
+    snake.unshift(head);
+    if (head.x === food.x && head.y === food.y) {
+      score++;
+      scoreEl.textContent = score;
+      for (let i = 0; i < 10; i++) {
+        particles.push({
+          x: food.x * CELL + CELL / 2, y: food.y * CELL + CELL / 2,
+          vx: (Math.random() - 0.5) * 5, vy: (Math.random() - 0.5) * 5, life: 12,
+        });
+      }
+      food = randomFood();
     } else {
-    snake.pop();
+      snake.pop();
     }
-
-
-  draw();
-}
-
-function gameLoop() {
-  update();
-}
-
-function startGame() {
-  if (playing) return;
-  playing = true;
-  resetGame();
-  startBtn.textContent = startBtn.getAttribute("data-en") || "Stop Game";
-  gameInterval = setInterval(gameLoop, 150);
-  window.addEventListener("keydown", preventScroll, { passive: false });
-}
-
-function stopGame() {
-  playing = false;
-  clearInterval(gameInterval);
-  startBtn.textContent = startBtn.getAttribute("data-no") || "Start spillet";
-  window.removeEventListener("keydown", preventScroll);
-}
-
-function preventScroll(e) {
-  if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(e.key)) e.preventDefault();
-}
-
-// Tastaturkontroller
-window.addEventListener("keydown", e => {
-  if (!playing) return;
-  switch (e.key) {
-    case "ArrowUp":
-      if (direction.y === 0) direction = { x: 0, y: -blockSize };
-      break;
-    case "ArrowDown":
-      if (direction.y === 0) direction = { x: 0, y: blockSize };
-      break;
-    case "ArrowLeft":
-      if (direction.x === 0) direction = { x: -blockSize, y: 0 };
-      break;
-    case "ArrowRight":
-      if (direction.x === 0) direction = { x: blockSize, y: 0 };
-      break;
+    draw();
   }
-});
 
-// Start-knapp
-startBtn.addEventListener("click", () => {
-  if (playing) stopGame();
-  else startGame();
-});
-
-// === Konfetti ===
-function spawnConfetti(x, y) {
-  for (let i = 0; i < 10; i++) {
-    const conf = document.createElement("div");
-    conf.className = "confetti";
-    conf.style.left = `${canvas.offsetLeft + x + Math.random() * blockSize}px`;
-    conf.style.top = `${canvas.offsetTop + y + Math.random() * blockSize}px`;
-    conf.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 60%)`;
-    document.body.appendChild(conf);
-    setTimeout(() => conf.remove(), 1000); // fjerner konfetti etter 1 sekund
+  function start() {
+    reset();
+    playing = true;
+    labels();
+    clearInterval(timer);
+    timer = setInterval(step, 130);
   }
-}
 
+  function stop() {
+    playing = false;
+    clearInterval(timer);
+    labels();
+  }
 
-// Init
-resetGame();
-
-
-// === Språkbytte ===
-let currentLang = "no";
-const toggleBtn = document.getElementById("lang-toggle");
-
-toggleBtn.addEventListener("click", () => {
-  currentLang = currentLang === "no" ? "en" : "no";
-
-  document.querySelectorAll("[data-no]").forEach(el => {
-    if (el.id !== "startBtn" && el.id !== "scoreDisplay") {
-      el.innerHTML = el.getAttribute(`data-${currentLang}`);
+  function gameOver() {
+    stop();
+    let msg = t(`game over · ${score}`, `game over · ${score}`);
+    if (score > best) {
+      best = score;
+      localStorage.setItem("snakeBest", best);
+      msg = t(`ny rekord: ${score}!`, `new record: ${score}!`);
+      labels();
     }
+    draw(msg);
+  }
+
+  function turn(x, y) {
+    if (!playing) return;
+    if (x !== 0 && dir.x === 0) nextDir = { x, y: 0 };
+    if (y !== 0 && dir.y === 0) nextDir = { x: 0, y };
+  }
+
+  window.addEventListener("keydown", e => {
+    const keys = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
+    if (!playing || !keys[e.key]) return;
+    e.preventDefault();
+    turn(...keys[e.key]);
   });
 
-  document.documentElement.lang = currentLang;
-});
+  // sveip på mobil
+  let touchStart = null;
+  canvas.addEventListener("touchstart", e => {
+    touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  }, { passive: true });
+  canvas.addEventListener("touchend", e => {
+    if (!touchStart) return;
+    const dx = e.changedTouches[0].clientX - touchStart.x;
+    const dy = e.changedTouches[0].clientY - touchStart.y;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return;
+    if (Math.abs(dx) > Math.abs(dy)) turn(Math.sign(dx), 0);
+    else turn(0, Math.sign(dy));
+    touchStart = null;
+  });
+
+  startBtn.addEventListener("click", () => (playing ? stop() : start()));
+  document.addEventListener("langchange", labels);
+
+  reset();
+  labels();
+  draw();
+})();

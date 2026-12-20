@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap");
+
 /* === Generelt === */
 * {
   margin: 0;
@@ -6,9 +8,9 @@
 }
 
 body {
-  font-family: "Poppins", sans-serif;
-  background-color: #fdf5e6;
-  color: #1e293b;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  background-color: #f3eee4;
+  color: #171512;
   line-height: 1.6;
 }
 
@@ -17,30 +19,30 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 1rem 10%;
-  background: #fff8dc;
-  border-bottom: 2px solid #d97706;
+  background: #ebe4d6;
+  border-bottom: 2px solid #171512;
 }
 
 header h1 {
   font-size: 1.8rem;
   font-weight: 700;
-  color: #d97706;
+  color: #171512;
 }
 
 header h1 span {
-  color: #b45309;
+  color: #ff5b1f;
 }
 
 .back-btn {
   padding: 0.5rem 1rem;
-  background-color: #d97706;
+  background-color: #171512;
   color: #fff;
-  border-radius: 9999px;
+  border-radius: 4px;
   text-decoration: none;
 }
 
 .back-btn:hover {
-  background-color: #b45309;
+  background-color: #ff5b1f;
 }
 
 /* === Prosjekt Hero === */
@@ -56,7 +58,7 @@ header h1 span {
 
 .project-hero p {
   margin-bottom: 1rem;
-  color: #4b5563;
+  color: #5c564c;
 }
 
 .project-image {
@@ -73,7 +75,7 @@ header h1 span {
 }
 
 .tech-tags span {
-  background-color: #f472b6;
+  background-color: #171512;
   color: #fff;
   padding: 0.25rem 0.5rem;
   border-radius: 5px;
@@ -91,7 +93,7 @@ header h1 span {
 .detail-item h3 {
   font-size: 1.8rem;
   margin-bottom: 0.5rem;
-  color: #d97706;
+  color: #171512;
 }
 
 .detail-item p {
@@ -121,7 +123,7 @@ header h1 span {
 }
 
 .project-card {
-  background: #fff8dc;
+  background: #ebe4d6;
   padding: 1rem;
   border-radius: 10px;
   box-shadow: 0 5px 15px rgba(0,0,0,0.1);
@@ -137,26 +139,26 @@ header h1 span {
 
 .project-card h3 {
   margin-bottom: 0.5rem;
-  color: #d97706;
+  color: #171512;
 }
 
 .project-card p {
   margin-bottom: 0.5rem;
   font-size: 0.95rem;
-  color: #4b5563;
+  color: #5c564c;
 }
 
 .project-card .btn.small {
   padding: 0.5rem 1rem;
   font-size: 0.85rem;
-  border-radius: 9999px;
-  background-color: #d97706;
+  border-radius: 4px;
+  background-color: #171512;
   color: #fff;
   text-decoration: none;
 }
 
 .project-card .btn.small:hover {
-  background-color: #b45309;
+  background-color: #ff5b1f;
 }
 
 .project-card:hover {
@@ -182,7 +184,7 @@ header h1 span {
 
 .detail-item h3 {
   font-size: 2rem;
-  color: #d97706;
+  color: #171512;
   margin-bottom: 1.5rem;
   text-align: center;
 }
@@ -196,7 +198,7 @@ header h1 span {
 
 .detail-content p {
   flex: 1;
-  color: #374151;
+  color: #3b3731;
   font-size: 1rem;
   line-height: 1.7;
 }
@@ -226,3 +228,17 @@ header h1 span {
     margin-bottom: 1rem;
   }
 }
+
+/* === Matcher forsiden === */
+header { background: transparent; border-bottom: 1.5px solid #171512; }
+header h1 { font-weight: 800; letter-spacing: -0.03em; }
+.back-btn { font-family: "JetBrains Mono", monospace; font-size: 0.8rem; font-weight: 600; }
+.project-hero h2 { font-size: clamp(2.5rem, 7vw, 5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+.project-hero h3 { font-weight: 400; color: #5c564c; margin-bottom: 1.5rem; }
+.detail-item h3 { font-weight: 800; letter-spacing: -0.03em; }
+.tech-tags { flex-wrap: wrap; }
+.tech-tags span { font-family: "JetBrains Mono", monospace; font-size: 0.75rem; border-radius: 4px; }
+
+/* Mobilskjermbilder skal ikke bli kjempehøye */
+.detail-content img.phone-shot { max-width: 280px; }
+.detail-content > div { flex: 1; }
